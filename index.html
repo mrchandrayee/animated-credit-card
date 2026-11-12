@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#25232f">
+  <title>Animated Credit Card — HTML CSS and JS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="tutorial">
+  <h1><span>Animated Credit Card</span> Using<br>HTML CSS and JS</h1>
+
+  <section class="demo-frame" aria-label="Interactive credit card form demo">
+    <div class="demo-stage">
+      <div class="checkout">
+        <div class="credit-card" id="creditCard">
+          <div class="card-front">
+            <div class="card-top">
+              <div class="chip"><span></span><span></span><span></span><span></span></div>
+              <span class="visa">VISA</span>
+            </div>
+            <div class="card-number" id="previewNumber">•••• &nbsp; •••• &nbsp; •••• &nbsp; ••••</div>
+            <div class="card-bottom">
+              <div><small>CARD HOLDER</small><strong id="previewName">YOUR NAME</strong></div>
+              <div class="expiry"><small>EXPIRES</small><strong id="previewExpiry">MM/YY</strong></div>
+            </div>
+          </div>
+          <div class="card-back">
+            <div class="magnetic-strip"></div>
+            <div class="signature"><span id="signatureName">YOUR NAME</span><b id="previewCvv">•••</b></div>
+            <div class="back-brand">VISA</div>
+          </div>
+        </div>
+
+        <form class="payment-form" id="paymentForm" novalidate>
+          <label for="cardName">Card Holder</label>
+          <input id="cardName" name="cardName" placeholder="Full Name" autocomplete="cc-name">
+          <label for="cardNumber">Card Number</label>
+          <input id="cardNumber" name="cardNumber" placeholder="#### #### #### ####"
+                 inputmode="numeric" autocomplete="cc-number" maxlength="23">
+          <div class="form-row">
+            <div class="field"><label for="cardExpiry">Expiration Date</label>
+              <input id="cardExpiry" name="cardExpiry" placeholder="MM/YY" inputmode="numeric"
+                     autocomplete="cc-exp" maxlength="5"></div>
+            <div class="field"><label for="cardCvv">CVV</label>
+              <input id="cardCvv" name="cardCvv" placeholder="CVV" inputmode="numeric"
+                     autocomplete="cc-csc" maxlength="4"></div>
+          </div>
+          <button class="submit-button" type="submit">Submit</button>
+          <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div class="comment-banner">Comment "Credit" for code</div>
+
+  <section class="code-window" aria-label="CSS source preview">
+    <div class="window-top">
+      <span class="traffic"><i></i><i></i><i></i></span>
+      <b class="css-badge">3</b>
+      <span>style.css</span>
+    </div>
+    <pre><code><sel>.card</sel> {
+  <prop>position</prop>: absolute;
+  <prop>width</prop>: 350px;
+  <prop>height</prop>: 200px;
+  <prop>transform-style</prop>: preserve-3d;
+  <prop>transition</prop>: all .5s ease;
+}
+<sel>.card:hover</sel> {
+  <prop>transform</prop>: rotateY(180deg);
+}
+<sel>.card-front, .card-back</sel> {
+  <prop>position</prop>: absolute;
+  <prop>backface-visibility</prop>: hidden;
+}
+<sel>.card-back</sel> {
+  <prop>transform</prop>: rotateY(180deg);
+}</code></pre>
+  </section>
+
+  <footer class="creator">
+    <div class="creator-info"><div class="avatar">CS</div><strong>CODING.STELLA</strong></div>
+    <div class="social-actions">
+      <button type="button" id="likeButton"><span>♥</span><small>LIKE</small></button>
+      <button type="button" id="saveButton"><span>▮</span><small>SAVE</small></button>
+      <button type="button" id="shareButton"><span>➤</span><small>SHARE</small></button>
+    </div>
+  </footer>
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

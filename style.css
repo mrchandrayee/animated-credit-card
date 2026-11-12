@@ -1,0 +1,57 @@
+*{box-sizing:border-box}
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#f5f3f8;background:#25232f}
+html,body{margin:0;min-width:320px;min-height:100%;background:#25232f}
+body{display:flex;justify-content:center}
+.tutorial{width:min(720px,100%);min-height:100vh;padding:24px 6.8% 13px;display:flex;flex-direction:column;background:#25232f}
+h1{margin:0 0 13px;font-size:clamp(22px,4.3vw,29px);line-height:1.27;letter-spacing:-.035em;font-weight:760;color:#f5f3f7}
+h1 span{color:#62df8a}
+.demo-frame{height:clamp(260px,42vh,340px);border:1px solid #bcb8c8;padding:9px;margin-bottom:8px}
+.demo-stage{height:100%;position:relative;display:grid;place-items:center;background:#f7f7f8;overflow:hidden}
+.checkout{width:min(330px,91%);position:relative;padding-top:58px}
+.credit-card{position:absolute;z-index:3;top:-4px;left:50%;width:min(245px,78%);height:138px;transform:translateX(-50%);transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.75,.25,1);cursor:pointer}
+.credit-card.flipped{transform:translateX(-50%) rotateY(180deg)}
+.card-front,.card-back{position:absolute;inset:0;border-radius:12px;overflow:hidden;backface-visibility:hidden;color:#fff;background:linear-gradient(130deg,#11131c,#252a3b 58%,#08090e);box-shadow:0 12px 25px #11182744;padding:14px 16px}
+.card-front:before,.card-back:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 0,#8b9bc455,transparent 45%),linear-gradient(120deg,transparent 30%,#ffffff12 50%,transparent 70%);pointer-events:none}
+.card-back{transform:rotateY(180deg);padding:0}
+.card-top{display:flex;align-items:center;justify-content:space-between}
+.chip{width:27px;height:21px;border:1px solid #c5b68a;border-radius:4px;background:linear-gradient(135deg,#d6c99f,#867c5f);display:grid;grid-template-columns:1fr 1fr;gap:1px;padding:3px}
+.chip span{border:1px solid #736c55;border-radius:2px}
+.visa,.back-brand{font-style:italic;font-size:19px;font-weight:900;letter-spacing:-1.5px;color:#f4f4f5}
+.card-number{margin-top:23px;font:700 14px ui-monospace,monospace;letter-spacing:1.3px;white-space:nowrap}
+.card-bottom{display:flex;justify-content:space-between;align-items:end;margin-top:17px}
+.card-bottom small{display:block;font-size:5px;letter-spacing:1px;color:#b8bbc5;margin-bottom:3px}
+.card-bottom strong{font-size:8px;font-weight:600;letter-spacing:.7px;text-transform:uppercase}
+.card-bottom .expiry strong{font-size:9px}
+.magnetic-strip{height:30px;background:#08090d;margin-top:18px}
+.signature{margin:12px 15px 0;height:23px;background:repeating-linear-gradient(0deg,#d9d8d0 0 2px,#f7f6ed 2px 4px);display:flex;align-items:center;justify-content:flex-end;padding:0 7px;color:#333;font:italic 8px cursive}
+.signature b{margin-left:8px;font:700 9px ui-monospace;color:#222}
+.back-brand{position:absolute;right:16px;bottom:10px}
+.payment-form{background:#fff;border-radius:5px;padding:88px 18px 13px;box-shadow:0 5px 18px #11182718;color:#333;display:flex;flex-direction:column;gap:5px}
+.payment-form label{font-size:7px;color:#555;font-weight:650;margin-top:3px}
+.payment-form input{width:100%;height:26px;border:1px solid #e2e3e8;border-radius:3px;padding:0 8px;background:#fff;outline:none;color:#292b34;font:9px ui-sans-serif,system-ui;transition:border-color .2s,box-shadow .2s}
+.payment-form input:focus{border-color:#5369d8;box-shadow:0 0 0 2px #5369d81c}
+.payment-form input::placeholder{color:#b2b3bb}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{min-width:0;display:flex;flex-direction:column;gap:5px}
+.submit-button{height:27px;border:0;border-radius:3px;background:#5269d8;color:#fff;font-size:9px;font-weight:650;cursor:pointer;margin-top:4px;transition:background .2s,transform .2s}
+.submit-button:hover{background:#3d55c5;transform:translateY(-1px)}
+.form-message{margin:0;min-height:9px;text-align:center;color:#b94c56;font-size:7px}
+.comment-banner{height:27px;display:flex;align-items:center;padding:0 9px;margin-bottom:8px;border:1px solid #a87b8b;background:#522b3c;color:#f3e9ef;font-size:clamp(8px,1.8vw,12px)}
+.code-window{height:clamp(180px,28vh,225px);border:1px solid #bcb8c8;padding:7px 9px 10px;overflow:hidden;background:#25232f}
+.window-top{height:23px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #625e6c;margin-bottom:6px;color:#dedbe5;font-size:8px}
+.traffic{display:flex;gap:4px}.traffic i{width:7px;height:7px;border-radius:50%;background:#ff5d56}.traffic i:nth-child(2){background:#ffbd2e}.traffic i:nth-child(3){background:#28c840}
+.css-badge{width:13px;height:13px;display:grid;place-items:center;background:#2874d4;color:#fff;font-size:8px;border-radius:2px;margin-left:5px}
+pre{margin:0;padding:2px 5px;color:#ded9e7;font:clamp(6px,.9vw,8px)/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;overflow:auto}
+sel{color:#d99aba}prop{color:#9cdce3}
+.creator{display:flex;align-items:center;justify-content:space-between;padding-top:10px;margin-top:auto}
+.creator-info{display:flex;align-items:center;gap:9px}
+.avatar{width:34px;height:34px;border:2px solid #d6f0ff;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#65d3ed,#2863a2 60%,#283b75);font-size:9px;font-weight:850;box-shadow:0 0 0 2px #59617c}
+.creator-info strong{font-size:9px;letter-spacing:.035em}
+.social-actions{display:flex;gap:15px}
+.social-actions button{padding:0;border:0;background:none;color:#f1eff5;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.social-actions button span{font-size:18px;line-height:1;color:#c9e9fb;transition:transform .2s,color .2s}
+.social-actions button small{font-size:7px;font-weight:750}
+.social-actions button.active span{color:#ff8ea6;transform:scale(1.18)}
+.toast{height:10px;margin:2px 0 0;text-align:right;color:#a6d52e;font-size:7px}
+@media(max-width:480px){.tutorial{padding:20px 5% 11px}h1{font-size:22px}.demo-frame{height:300px}.checkout{width:96%}.credit-card{width:78%;height:130px}.payment-form{padding-top:83px}.code-window{height:195px}.creator{padding-top:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
